@@ -1,0 +1,44 @@
+version: 2
+
+builds:
+  - binary: runwatch
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.Version={{.Version}}
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - formats: ['tar.gz']
+    files:
+      - README.md
+      - LICENSE
+
+changelog:
+  sort: asc
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))?\!?:.+$'
+      order: 0
+    - title: Bug fixes
+      regexp: '^.*?fix(\(.+\))?\!?:.+$'
+      order: 1
+    - title: Other
+      order: 999
+
+homebrew_casks:
+  - repository:
+      owner: evox95
+      name: homebrew-tap
+      token: '{{ .Env.HOMEBREW_TAP_TOKEN }}'
+    homepage: https://github.com/evox95/runwatch
+    description: CLI wrapper for cron jobs with monitoring
+    license: MIT
+
+release:
+  draft: false

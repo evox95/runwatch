@@ -1,0 +1,7 @@
+runwatch
+runwatch-linux-amd64
+runwatch-linux-arm64
+*.tmp
+dist/
+.env
+coverage.out
